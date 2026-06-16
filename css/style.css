@@ -1,0 +1,218 @@
+body{
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0b112c 0%, #080b1a 60%, #3d1435 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
+}
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth; /* حركة تنقل ناعمة داخل الصفحة */
+}
+.head{
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    h1{
+        font-family: sans-serif;
+        font-weight: 800;
+        color: rgba(255, 255, 255, 0.945);
+        text-transform: capitalize;
+    }
+    
+}
+.button-collection {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2.5rem;
+  margin-bottom: 3rem;
+}
+
+.button-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.shine-button {
+  position: relative;
+  padding: 1.2rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+  min-width: 200px;
+}
+
+.shine-button::before {
+  content: '';
+  position: absolute;
+  height: 250%;
+  width: 40px;
+  top: 0;
+  left: -60px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: rotate(45deg) translateY(-35%);
+  animation: shine 3s ease infinite;
+}
+
+@keyframes shine {
+  0% {
+    left: -80px;
+  }
+  40% {
+    left: calc(100% + 20px);
+  }
+  100% {
+    left: calc(100% + 20px);
+  }
+}
+
+.button-ocean {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  box-shadow: 
+    0 10px 30px rgba(102, 126, 234, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.button-ocean:hover {
+  transform: translateY(-3px);
+  box-shadow: 
+    0 15px 40px rgba(102, 126, 234, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.card{
+    margin: 0 auto;
+    cursor: pointer;
+    position: relative;
+    width: 350px;
+    height: 350px;
+    border: none;
+    border-radius: 30px;
+    img{
+    border-radius: 30px;
+    }
+}
+.row{
+    margin-left: -20px;
+}
+.my-body{
+    color: #fff;
+    position: absolute;
+    inset: 0;
+   transition: all .6s;
+    border: none;
+    overflow-y: hidden;
+    border-radius:30px;
+    .content{
+        position: absolute;
+        bottom: -35%;
+   transition: all .6s;
+    }
+    span{
+        background-color: #fff;
+        padding: 2px 17px;
+        color: #000000e7;
+        border-radius: 20px;
+        font-weight: 700;text-transform: capitalize;
+    }
+    h2{
+        font-size: 25px;
+        font-weight: 700;
+        text-transform: capitalize;
+    }
+}
+.my-body:hover{
+ background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 30%, rgba(0, 0, 0, 0.05) );
+    border-radius:30px;
+    .content{
+        bottom: 0;
+    }
+    .icon-container{
+        top: 0;
+    }
+}
+.icon-container {
+    position: absolute;
+    z-index: 9999;
+    bottom: -35%;
+    right: 0;
+    margin: 15px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(0, 0, 0, 0.3); /* خلفية سوداء شفافة مريحة للعين */
+    border-radius: 50%; /* لجعلها دائرية تماماً */
+    color: #ffffff; /* لون الأيقونة الأبيض */
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+}
+
+/* تأثير خفيف عند تمرير الماوس فوقها */
+.icon-container:hover {
+
+    background-color: rgba(0, 0, 0, 0.5);
+}
+.my-modal{
+    position: fixed;
+    inset: 0;
+    background-color: rgb(0, 0, 0,.5);
+}
+.my-modal .box{
+    width: 50%;
+    height: 70%;background-image: url(../imges/portfolio-1.jpg);
+    background-size: cover;
+    background-position: center;
+}
+@media (max-width: 576px) {
+    .my-modal .box{
+        width:300px;
+        height:400px;
+    }
+    .card{
+    margin: 0;
+    }
+}
+
+.fa-chevron-left, .fa-chevron-right, .fa-xmark {
+    color: #ffffff;
+    font-size: 24px; 
+    cursor: pointer;
+    background-color: rgba(0, 0, 0, 0.3);
+     width: 40px;
+    height: 40px;
+    padding: 10px;
+    border-radius: 50%;
+    margin: 15px;
+}
+.fa-xmark{
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+section{
+    opacity: 0;
+    transform: translateY(150px);
+    visibility: hidden;
+    transition: opacity .8s ease-out, transform .8s ease-out, visibility .8s;
+}
+.show{
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+}
